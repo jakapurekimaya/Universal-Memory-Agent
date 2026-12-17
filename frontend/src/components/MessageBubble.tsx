@@ -121,7 +121,7 @@ export default function MessageBubble({ message }: MessageBubbleProps) {
             {isUser ? (
               <div className="whitespace-pre-wrap break-words text-sm">{message.content}</div>
             ) : (
-              <div className="prose prose-sm max-w-none prose-p:my-2 prose-headings:my-2 prose-ul:my-2 prose-ol:my-2 prose-li:my-0 prose-pre:bg-gray-100 prose-pre:p-3 prose-pre:rounded-lg prose-code:bg-gray-100 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:text-sm">
+              <div className="prose prose-sm max-w-none prose-p:my-2 prose-headings:my-2 prose-ul:my-2 prose-ol:my-2 prose-li:my-0 prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:p-3.5 prose-pre:rounded-lg prose-pre:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:text-gray-100 [&_pre_code]:p-0 [&_:not(pre)>code]:bg-gray-100 [&_:not(pre)>code]:text-gray-900 [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:rounded [&_:not(pre)>code]:text-xs prose-code:before:content-none prose-code:after:content-none">
                 <ReactMarkdown>{message.content}</ReactMarkdown>
               </div>
             )}

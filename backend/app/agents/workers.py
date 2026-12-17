@@ -12,6 +12,7 @@ LLM badge info is returned in every response:
 """
 
 import asyncio
+from datetime import datetime
 from typing import Any, Dict, List, Optional
 from pydantic import SecretStr
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
@@ -65,7 +66,9 @@ def _extract_text_content(content: Any) -> str:
 def _build_langchain_messages(
     system_prompt: str, history: List[Dict], user_message: str
 ) -> list:
-    lc_messages = [SystemMessage(content=system_prompt)]
+    now_str = datetime.now().astimezone().strftime("%A, %B %d, %Y %I:%M:%S %p %Z")
+    live_time_header = f"[Current local date and time: {now_str}]"
+    lc_messages = [SystemMessage(content=f"{live_time_header}\n\n{system_prompt}")]
     for m in history:
         role = m.get("role", "user")
         content = m.get("content", "")
