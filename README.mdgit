@@ -1,0 +1,1 @@
+"# Universal-Memory-Agent"  initgit add README.mdgit commit -m "first commit"git branch -M maingit remote add origin https://github.com/jakapurekimaya/Universal-Memory-Agent.gitgit push -u origin main
