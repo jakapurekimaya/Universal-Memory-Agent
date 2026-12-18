@@ -202,3 +202,39 @@ CREATE TRIGGER trigger_update_session_title
   AFTER INSERT ON messages
   FOR EACH ROW
   EXECUTE FUNCTION update_session_title();
+
+
+-- ============================================================
+-- ROW LEVEL SECURITY (RLS)
+-- Backend accesses Supabase via service_role key; block public/anon access.
+-- ============================================================
+ALTER TABLE public.projects        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.sessions        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.messages        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.documents       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.document_chunks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.api_keys        ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "service_role_all_projects" ON public.projects;
+CREATE POLICY "service_role_all_projects" ON public.projects
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "service_role_all_sessions" ON public.sessions;
+CREATE POLICY "service_role_all_sessions" ON public.sessions
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "service_role_all_messages" ON public.messages;
+CREATE POLICY "service_role_all_messages" ON public.messages
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "service_role_all_documents" ON public.documents;
+CREATE POLICY "service_role_all_documents" ON public.documents
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "service_role_all_document_chunks" ON public.document_chunks;
+CREATE POLICY "service_role_all_document_chunks" ON public.document_chunks
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "service_role_all_api_keys" ON public.api_keys;
+CREATE POLICY "service_role_all_api_keys" ON public.api_keys
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
